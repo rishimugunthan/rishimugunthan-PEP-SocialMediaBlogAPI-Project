@@ -72,4 +72,25 @@ public class AccountDAO {
       }
       return null;
     }
+
+    public Account getAccountById(int account_id) throws SQLException {
+      Connection connection = ConnectionUtil.getConnection();
+      String sql = "SELECT * FROM account WHERE account_id = ?";
+
+      try(PreparedStatement ps = connection.prepareStatement(sql)) {
+        ps.setInt(1, account_id);
+
+        try(ResultSet rs = ps.executeQuery()) {
+
+          if(rs.next()) {
+            return new Account(
+              rs.getInt("account_id"),
+              rs.getString("username"),
+              rs.getString("password")
+            );
+          }
+        }
+      }
+      return null;
+    }
 }
