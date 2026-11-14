@@ -80,9 +80,48 @@ public class SocialMediaController {
             if(message != null) {
                 ctx.json(message);
             } else {
-                
+                ctx.result("");
             }
         });
+
+        app.delete("/messages/{message_id}", ctx -> {
+            int messageId = Integer.parseInt(ctx.pathParam("message_id"));
+
+            Message deletedMessage = messageService.deleteMessage(messageId);
+            ctx.status(200);
+
+            if(deletedMessage != null) {
+                ctx.json(deletedMessage);
+            } else {
+                ctx.result("");
+            }
+        });
+
+        app.patch("/messages/{message_id}", ctx -> {
+            int messageId = Integer.parseInt(ctx.pathParam("message_id"));
+            
+            Message requestMessage = ctx.bodyAsClass(Message.class);
+
+            Message updatedMessage = messageService.updateMessageText(messageId, requestMessage.message_text);
+
+            if(updatedMessage != null) {
+                ctx.status(200);
+                ctx.json(updatedMessage);
+            } else {
+                ctx.status(400);
+                ctx.result("");
+            }
+        });
+
+        app.get("/accounts/{account_id}/messages", ctx -> {
+            int accountId = Integer.parseInt(ctx.pathParam("account_id"));
+
+            List<Message> messages = messageService.getMessagesByUser(accountId);
+
+            ctx.status(200);
+            ctx.json(messages);
+        });
+        return app;
     }
 
 }
