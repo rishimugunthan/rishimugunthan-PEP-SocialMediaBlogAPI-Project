@@ -15,6 +15,9 @@ public class AccountService {
     if(account.username == null || account.username.trim().isEmpty()) {
       return null;
     }
+    if(account.password == null || account.password.length() < 4) {
+      return null;
+    }
 
     try {
       Account existingAccount = accountDAO.getAccountByUsername(account.username);

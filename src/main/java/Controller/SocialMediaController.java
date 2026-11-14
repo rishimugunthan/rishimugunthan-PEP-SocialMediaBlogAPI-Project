@@ -70,7 +70,7 @@ public class SocialMediaController {
             ctx.json(messages);
         });
 
-        app.get("/message/{message_id}", ctx -> {
+        app.get("/messages/{message_id}", ctx -> {
             int message_id = Integer.parseInt(ctx.pathParam("message_id"));
 
             Message message = messageService.getMessageById(message_id);
